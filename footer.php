@@ -9,4 +9,5 @@
         </strong>
         All rights reserved.
         <!--end::Copyright-->
-      </footer>
+        <?php include('modalPengaturan.php'); ?>
+</footer>

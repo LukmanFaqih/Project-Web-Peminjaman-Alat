@@ -180,18 +180,14 @@
         <nav class="mt-auto border-top pt-2">
           <ul
             class="nav sidebar-menu flex-column"
-            data-lte-toggle="treeview"
-            data-accordion="false"
             id="settings-navigation"
           >
-            <li class="nav-item" data-menu-key="pengaturan">
-              <a href="#" class="nav-link">
+            <li class="nav-item">
+              <button type="button" class="nav-link w-100 text-start" data-bs-toggle="modal" data-bs-target="#settingsModal">
                 <i class="nav-icon bi bi-gear"></i>
-                <p>
-                  Pengaturan
-                  <i class="nav-arrow bi bi-chevron-right"></i>
-                </p>
-              </a>
+                <p>Pengaturan</p>
+              </button>
+            </li>
 
               <ul class="nav nav-treeview ps-3">
                 <li class="nav-item">
