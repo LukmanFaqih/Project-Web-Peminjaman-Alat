@@ -32,7 +32,7 @@
 
                         <div class="nav nav-pills flex-column gap-1" role="tablist">
                             <button
-                                class="nav-link active text-start"
+                                class="nav-link active text-start text-light"
                                 type="button"
                                 data-bs-toggle="pill"
                                 data-bs-target="#settingsProfile"
@@ -43,7 +43,7 @@
                             </button>
 
                             <button
-                                class="nav-link text-start"
+                                class="nav-link text-start text-light"
                                 type="button"
                                 data-bs-toggle="pill"
                                 data-bs-target="#settingsTheme"

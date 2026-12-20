@@ -5,7 +5,7 @@
 </head>
 <body>
     <?php
-        $conn=mysqli_connect ("localhost", "root", "", "supplier");
+        $conn=mysqli_connect ("localhost", "root", "", "drumhub");
         if  ($conn) {
             echo "OK";
         } else {

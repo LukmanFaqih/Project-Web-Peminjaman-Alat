@@ -3,11 +3,11 @@
     $nama=$_POST['registerNamaLengkap'];
     $email=$_POST['registerEmail'];
     $password=$_POST['registerPassword'];
-    $tanggallahir=$_POST['registerTanggalLahir'];
+    $organisasi=$_POST['registerOrganisasi'];
     $nomorhp=$_POST['registerNomorHP'];
     $alamat=$_POST['registerAlamat'];
 
-    $hasil=mysqli_query($conn, "INSERT INTO `tb_user`(`nama_lengkap`, `email`, `password`, `tanggal_lahir`, `nomor_hp`, `alamat`) VALUES ('$nama','$email','$password','$tanggallahir','$nomorhp','$alamat')");
+    $hasil=mysqli_query($conn, "INSERT INTO `tb_user`(`nama_lengkap`, `email`, `password`, `organisasi`, `nomor_hp`, `alamat`) VALUES ('$nama','$email','$password','$organisasi','$nomorhp','$alamat')");
 
     if ($hasil) {
         echo "

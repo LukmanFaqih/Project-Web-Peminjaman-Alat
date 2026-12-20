@@ -1,3 +1,35 @@
+<?php
+  ob_start();
+  require_once('koneksi.php');
+  ob_end_clean();
+
+  $profile = null;
+
+  if (isset($conn) && isset($_SESSION['email'])) {
+    $stmt = mysqli_prepare(
+      $conn,
+      "SELECT nama_lengkap, organisasi, alamat, nomor_hp
+       FROM tb_user
+       WHERE email = ?
+       LIMIT 1"
+    );
+
+    if ($stmt) {
+      mysqli_stmt_bind_param($stmt, "s", $_SESSION['email']);
+      mysqli_stmt_execute($stmt);
+
+      $hasil = mysqli_stmt_get_result($stmt);
+      $profile = mysqli_fetch_assoc($hasil);
+
+      mysqli_stmt_close($stmt);
+    }
+  }
+
+  $nama = $profile['nama_lengkap'] ?? $_SESSION['nama'];
+  $organisasi = $profile['organisasi'] ?? '-';
+  $alamat = $profile['alamat'] ?? '-';
+  $nomor_hp = $profile['nomor_hp'] ?? '-';
+?>
 
 <div class="row g-3">
 
@@ -12,11 +44,11 @@
           style="width: 96px; height: 96px; font-size: 2rem"
           aria-hidden="true"
         >
-          <?= strtoupper(substr($_SESSION['nama'], 0, 1)) ?>
+          <?= strtoupper(substr($nama, 0, 1)) ?>
         </div>
 
         <h3 class="h5 mb-0">
-          <?= htmlspecialchars($_SESSION['nama']) ?>
+          <?= htmlspecialchars($nama) ?>
         </h3>
 
         <p class="text-secondary mb-0">
@@ -47,27 +79,33 @@
         <div class="row mb-3">
           <div class="col-sm-4 text-secondary">Nama</div>
           <div class="col-sm-8">
-            <?= htmlspecialchars($_SESSION['nama']) ?>
+            <?= htmlspecialchars($nama) ?>
           </div>
         </div>
 
         <div class="row mb-3">
           <div class="col-sm-4 text-secondary">
-            Asal Sekolah/Organisasi
+            Sekolah/Organisasi
           </div>
-          <div class="col-sm-8">-</div>
+          <div class="col-sm-8">
+            <?= htmlspecialchars($organisasi) ?>
+          </div>
         </div>
 
         <div class="row mb-3">
           <div class="col-sm-4 text-secondary">Alamat</div>
-          <div class="col-sm-8">-</div>
+          <div class="col-sm-8">
+            <?= htmlspecialchars($alamat) ?>
+          </div>
         </div>
 
         <div class="row">
           <div class="col-sm-4 text-secondary">
             Nomor Telepon
           </div>
-          <div class="col-sm-8">-</div>
+          <div class="col-sm-8">
+            <?= htmlspecialchars($nomor_hp) ?>
+          </div>
         </div>
 
       </div>

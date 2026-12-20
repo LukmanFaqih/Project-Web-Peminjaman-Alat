@@ -1,10 +1,93 @@
 <?php
   session_start();
-  if($_SESSION['nama'] != "") {
 
+  if (empty($_SESSION['nama']) || empty($_SESSION['email'])) {
+    header('Location: index.php');
+    exit;
   }
-  else {
-    header ('Location: index.php');
+
+  ob_start();
+  require_once('koneksi.php');
+  ob_end_clean();
+
+  $nama = $_SESSION['nama'];
+  $organisasi = '';
+  $nomor_hp = '';
+  $alamat = '';
+  $pesanError = '';
+
+  // Mengambil data profil pengguna
+  $stmt = mysqli_prepare(
+    $conn,
+    "SELECT nama_lengkap, organisasi, nomor_hp, alamat
+     FROM tb_user
+     WHERE email = ?
+     LIMIT 1"
+  );
+
+  if ($stmt) {
+    mysqli_stmt_bind_param($stmt, "s", $_SESSION['email']);
+    mysqli_stmt_execute($stmt);
+
+    mysqli_stmt_bind_result(
+      $stmt,
+      $namaDB,
+      $organisasiDB,
+      $nomorDB,
+      $alamatDB
+    );
+
+    if (mysqli_stmt_fetch($stmt)) {
+      $nama = $namaDB;
+      $organisasi = $organisasiDB;
+      $nomor_hp = $nomorDB;
+      $alamat = $alamatDB;
+    }
+
+    mysqli_stmt_close($stmt);
+  }
+
+  // Menyimpan perubahan profil
+  if (isset($_POST['simpan_profil'])) {
+
+    $nama = trim($_POST['nama']);
+    $organisasi = trim($_POST['asal_sekolah']);
+    $nomor_hp = trim($_POST['nomor_hp']);
+    $alamat = trim($_POST['alamat']);
+
+    $stmt = mysqli_prepare(
+      $conn,
+      "UPDATE tb_user
+       SET nama_lengkap = ?, organisasi = ?, nomor_hp = ?, alamat = ?
+       WHERE email = ?"
+    );
+
+    if ($stmt) {
+      mysqli_stmt_bind_param(
+        $stmt,
+        "sssss",
+        $nama,
+        $organisasi,
+        $nomor_hp,
+        $alamat,
+        $_SESSION['email']
+      );
+
+      if (mysqli_stmt_execute($stmt)) {
+        $_SESSION['nama'] = $nama;
+
+        mysqli_stmt_close($stmt);
+
+        header('Location: profile.php');
+        exit;
+      } else {
+        $pesanError = 'Gagal menyimpan perubahan profil.';
+      }
+
+      mysqli_stmt_close($stmt);
+    } else {
+      $pesanError = 'Gagal memproses perubahan profil.';
+    }
   }
 ?>
 
@@ -188,7 +271,7 @@
             </h3>
 
             <p class="text-secondary mb-0">
-              Pengguna DrumBand-Ku
+              User DrumBand-Ku
             </p>
 
           </div>
@@ -223,12 +306,13 @@
 
               <div class="col-12">
                 <label class="form-label">
-                  Asal Sekolah/Organisasi
+                  Sekolah/Organisasi
                 </label>
                 <input
-                  type="text"
-                  class="form-control"
-                  name="asal_sekolah"
+                    type="text"
+                    class="form-control"
+                    name="asal_sekolah"
+                    value="<?= htmlspecialchars($organisasi) ?>"
                 />
               </div>
 
@@ -237,9 +321,10 @@
                   Nomor Telepon
                 </label>
                 <input
-                  type="text"
+                  type="number"
                   class="form-control"
-                  name="no_telp"
+                  name="nomor_hp"
+                  value="<?= htmlspecialchars($nomor_hp) ?>"
                 />
               </div>
 
@@ -248,10 +333,10 @@
                   Alamat
                 </label>
                 <textarea
-                  class="form-control"
-                  name="alamat"
-                  rows="3"
-                ></textarea>
+                    class="form-control"
+                    name="alamat"
+                    rows="3"
+                ><?= htmlspecialchars($alamat) ?></textarea>
               </div>
 
               <div class="col-12">
@@ -271,6 +356,11 @@
                 </a>
               </div>
 
+            <?php if ($pesanError != ''): ?>
+                <div class="alert alert-danger">
+                    <?= htmlspecialchars($pesanError) ?>
+                </div>
+                <?php endif; ?>
             </form>
 
           </div>

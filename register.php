@@ -142,11 +142,11 @@
                 <span class="bi bi-lock-fill"></span>
               </div>
             </div>
-            <label class="visually-hidden" for="registerTanggalLahir">Tanggal Lahir</label>
+            <label class="visually-hidden" for="registerOrganisasi">Sekolah/Organisasi</label>
             <div class="input-group mb-3">
-              <input name="registerTanggalLahir" type="date" class="form-control" placeholder="Tanggal Lahir" />
+              <input name="registerOrganisasi" type="text" class="form-control" placeholder="Organisasi" />
               <div class="input-group-text">
-                <span class="bi bi-calendar"></span>
+                <span class="bi bi-mortarboard"></span>
               </div>
             </div>
             <label class="visually-hidden" for="registerNomorHP">Nomor HP</label>

@@ -157,15 +157,15 @@
 
                       <li class="nav-item">
                         <a href="riwayatPeminjaman.php" class="nav-link">
-                          <i class="nav-icon bi bi-circle"></i>
-                          <p>Riwayat Peminjaman</p>
+                          <i class="nav-icon bi bi-clock-history"></i>
+                          <p>Riwayat</p>
                         </a>
                       </li>
 
                       <li class="nav-item">
                         <a href="ketentuanPeminjaman.php" class="nav-link">
-                          <i class="nav-icon bi bi-circle"></i>
-                          <p>SOP Peminjaman</p>
+                          <i class="nav-icon bi bi-clipboard2-check"></i>
+                          <p>Ketentuan</p>
                         </a>
                       </li>
                     </ul>
@@ -183,7 +183,7 @@
             id="settings-navigation"
           >
             <li class="nav-item">
-              <button type="button" class="nav-link w-100 text-start" data-bs-toggle="modal" data-bs-target="#settingsModal">
+              <button type="button" class="nav-link w-100 text-start text-light" data-bs-toggle="modal" data-bs-target="#settingsModal">
                 <i class="nav-icon bi bi-gear"></i>
                 <p>Pengaturan</p>
               </button>
