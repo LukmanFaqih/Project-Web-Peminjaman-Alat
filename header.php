@@ -69,14 +69,14 @@
           <!--end::Menu Body-->
           <!--begin::Menu Footer-->
           <li class="user-footer">
-            <a href="#" class="btn btn-outline-secondary">Profile</a>
+            <a href="profile.php" class="btn btn-outline-secondary">Profile</a>
             <!--
         Sign out with a POST, never a GET link: in your app, wrap this
         button in <form method="post" action="/logout"> with your CSRF
         token. It is a plain button here because the static demo host
         rejects POST requests.
       -->
-            <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
+            <a href="logout.php" class="btn btn-outline-danger float-end">Sign out</a>
           </li>
           <!--end::Menu Footer-->
         </ul>

@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Login Page</title>
+    <title>DrumBnad-Ku | Login Page</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -108,7 +108,7 @@
   <body class="login-page bg-body-secondary">
     <main class="login-box">
       <h1 class="login-logo">
-        <a href="../index2.html"><b>Admin</b>LTE</a>
+        <a href="dashboard.php"><b>DrumBand-Ku</b></a>
       </h1>
       <!-- /.login-logo -->
       <div class="card">
@@ -169,7 +169,7 @@
             <a href="forgot-password.html">I forgot my password</a>
           </p>
           <p class="mb-0">
-            <a href="register.php" class="text-center"> Register a new membership </a>
+            <a href="register.php" class="text-center"> Daftar akun baru </a>
           </p>
         </div>
         <!-- /.login-card-body -->

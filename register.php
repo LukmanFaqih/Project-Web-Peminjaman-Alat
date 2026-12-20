@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Register Page</title>
+    <title>DrumBand-Ku | Register Page</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -84,11 +84,11 @@
     <!--end::Fonts-->
 
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
-    <link
+    <!-- <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css"
       crossorigin="anonymous"
-    />
+    /> -->
     <!--end::Third Party Plugin(OverlayScrollbars)-->
 
     <!--begin::Third Party Plugin(Bootstrap Icons)-->
@@ -108,12 +108,12 @@
   <body class="register-page bg-body-secondary">
     <main class="register-box">
       <h1 class="register-logo">
-        <a href="../index2.html"><b>Admin</b>LTE</a>
+        <a href="#"><b>DrumBand-Ku</b></a>
       </h1>
       <!-- /.register-logo -->
       <div class="card">
         <div class="card-body register-card-body">
-          <p class="register-box-msg">Register a new membership</p>
+          <p class="register-box-msg">Daftar Akun Baru</p>
 
           <form action="action_register.php" method="post">
             <label class="visually-hidden" for="registerNamaLengkap">Nama Lengkap</label>
@@ -188,7 +188,7 @@
           <!-- /.social-auth-links -->
 
           <p class="mb-0">
-            <a href="index.php" class="text-center"> I already have a membership </a>
+            <a href="index.php" class="text-center">Aku sudah memiliki akun</a>
           </p>
         </div>
         <!-- /.register-card-body -->
@@ -197,25 +197,25 @@
     <!-- /.register-box -->
 
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
-    <script
+    <!-- <script
       src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"
       crossorigin="anonymous"
-    ></script>
+    ></script> -->
     <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
-    <script
+    <!-- <script
       src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
       crossorigin="anonymous"
-    ></script>
+    ></script> -->
     <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
-    <script
+    <!-- <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
       crossorigin="anonymous"
-    ></script>
+    ></script> -->
     <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
-    <script src="../js/adminlte.js"></script>
+    <!-- <script src="../js/adminlte.js"></script> -->
     <!--end::Required Plugin(AdminLTE)-->
     <!--begin::OverlayScrollbars Configure-->
-    <script>
+    <!-- <script>
       const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
       const Default = {
         scrollbarTheme: 'os-theme-light',
@@ -223,8 +223,8 @@
         scrollbarClickScroll: true,
       };
       document.addEventListener('DOMContentLoaded', function () {
-        const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
-
+        const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER); -->
+<!-- 
         // Disable OverlayScrollbars on mobile devices to prevent touch interference
         const isMobile = window.innerWidth <= 992;
 
@@ -242,7 +242,7 @@
           });
         }
       });
-    </script>
+    </script> -->
     <!--end::OverlayScrollbars Configure-->
 
     <!--begin::Color Mode Toggle-->
