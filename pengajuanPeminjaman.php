@@ -284,7 +284,7 @@
               <div class="col-sm-6">
                 <nav aria-label="breadcrumb">
                   <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="dashboard.php">Pengajuan</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Daftar Pengajuan</li>
                   </ol>
                 </nav>

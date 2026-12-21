@@ -20,12 +20,14 @@
   $organisasi = '';
   $nomor_hp = '';
   $alamat = '';
+  $foto = '';
+  $banner = '';
   $pesanError = '';
 
   // Mengambil data profil pengguna
   $stmt = mysqli_prepare(
     $conn,
-    "SELECT nama_lengkap, organisasi, nomor_hp, alamat
+    "SELECT nama_lengkap, organisasi, nomor_hp, alamat, foto, banner
      FROM tb_user
      WHERE email = ?
      LIMIT 1"
@@ -40,7 +42,9 @@
       $namaDB,
       $organisasiDB,
       $nomorDB,
-      $alamatDB
+      $alamatDB,
+      $fotoDB,
+      $bannerDB
     );
 
     if (mysqli_stmt_fetch($stmt)) {
@@ -48,6 +52,8 @@
       $organisasi = $organisasiDB;
       $nomor_hp = $nomorDB;
       $alamat = $alamatDB;
+      $foto = $fotoDB ?? '';
+      $banner = $bannerDB ?? '';
     }
 
     mysqli_stmt_close($stmt);
@@ -61,38 +67,108 @@
     $nomor_hp = trim($_POST['nomor_hp']);
     $alamat = trim($_POST['alamat']);
 
-    $stmt = mysqli_prepare(
-      $conn,
-      "UPDATE tb_user
-       SET nama_lengkap = ?, organisasi = ?, nomor_hp = ?, alamat = ?
-       WHERE email = ?"
-    );
+    // Upload foto profil (maksimal 2 MB)
+    if (isset($_FILES['foto']) && $_FILES['foto']['error'] !== UPLOAD_ERR_NO_FILE) {
+      $file = $_FILES['foto'];
+      $tipeBoleh = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/webp' => 'webp'
+      ];
 
-    if ($stmt) {
-      mysqli_stmt_bind_param(
-        $stmt,
-        "sssss",
-        $nama,
-        $organisasi,
-        $nomor_hp,
-        $alamat,
-        $_SESSION['email']
+      if ($file['error'] !== UPLOAD_ERR_OK || $file['size'] > 2 * 1024 * 1024) {
+        $pesanError = 'Ukuran foto maksimal 2 MB.';
+      } else {
+        $mime = mime_content_type($file['tmp_name']);
+
+        if (!isset($tipeBoleh[$mime])) {
+          $pesanError = 'Format foto harus JPG, PNG, atau WEBP.';
+        } else {
+          $folder = 'uploads/profil/';
+          if (!is_dir($folder)) {
+            mkdir($folder, 0755, true);
+          }
+
+          $namaFile = md5($_SESSION['email']) . '_' . time() . '.' . $tipeBoleh[$mime];
+
+          if (move_uploaded_file($file['tmp_name'], $folder . $namaFile)) {
+            $foto = $namaFile;
+          } else {
+            $pesanError = 'Gagal mengunggah foto.';
+          }
+        }
+      }
+    }
+
+    // Upload banner profil (maksimal 6 MB)
+    if ($pesanError == '' && isset($_FILES['banner']) && $_FILES['banner']['error'] !== UPLOAD_ERR_NO_FILE) {
+      $fileBanner = $_FILES['banner'];
+      $tipeBoleh = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/webp' => 'webp'
+      ];
+
+      if ($fileBanner['error'] !== UPLOAD_ERR_OK || $fileBanner['size'] > 6 * 1024 * 1024) {
+        $pesanError = 'Ukuran banner maksimal 6 MB.';
+      } else {
+        $mime = mime_content_type($fileBanner['tmp_name']);
+
+        if (!isset($tipeBoleh[$mime])) {
+          $pesanError = 'Format banner harus JPG, PNG, atau WEBP.';
+        } else {
+          $folder = 'uploads/banner/';
+          if (!is_dir($folder)) {
+            mkdir($folder, 0755, true);
+          }
+
+          $namaFile = md5($_SESSION['email']) . '_' . time() . '.' . $tipeBoleh[$mime];
+
+          if (move_uploaded_file($fileBanner['tmp_name'], $folder . $namaFile)) {
+            $banner = $namaFile;
+          } else {
+            $pesanError = 'Gagal mengunggah banner.';
+          }
+        }
+      }
+    }
+
+    if ($pesanError == '') {
+      $stmt = mysqli_prepare(
+        $conn,
+        "UPDATE tb_user
+         SET nama_lengkap = ?, organisasi = ?, nomor_hp = ?, alamat = ?, foto = ?, banner = ?
+         WHERE email = ?"
       );
 
-      if (mysqli_stmt_execute($stmt)) {
-        $_SESSION['nama'] = $nama;
+      if ($stmt) {
+        mysqli_stmt_bind_param(
+          $stmt,
+          "sssssss",
+          $nama,
+          $organisasi,
+          $nomor_hp,
+          $alamat,
+          $foto,
+          $banner,
+          $_SESSION['email']
+        );
+
+        if (mysqli_stmt_execute($stmt)) {
+          $_SESSION['nama'] = $nama;
+
+          mysqli_stmt_close($stmt);
+
+          header('Location: profile.php');
+          exit;
+        } else {
+          $pesanError = 'Gagal menyimpan perubahan profil.';
+        }
 
         mysqli_stmt_close($stmt);
-
-        header('Location: profile.php');
-        exit;
       } else {
-        $pesanError = 'Gagal menyimpan perubahan profil.';
+        $pesanError = 'Gagal memproses perubahan profil.';
       }
-
-      mysqli_stmt_close($stmt);
-    } else {
-      $pesanError = 'Gagal memproses perubahan profil.';
     }
   }
 ?>
@@ -239,7 +315,7 @@
               <div class="col-sm-6">
                 <nav aria-label="breadcrumb">
                   <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="dashboard.php">DrumHub</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Pengaturan Profile</li>
                   </ol>
                 </nav>
@@ -264,13 +340,22 @@
         <div class="card">
           <div class="card-body text-center">
 
-            <div
-              class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3"
-              style="width: 96px; height: 96px; font-size: 2rem"
-              aria-hidden="true"
-            >
-              <?= strtoupper(substr($_SESSION['nama'], 0, 1)) ?>
-            </div>
+            <?php if ($foto != ''): ?>
+              <img
+                src="uploads/profil/<?= htmlspecialchars($foto) ?>"
+                class="rounded-circle object-fit-cover mb-3"
+                style="width: 96px; height: 96px"
+                alt="Foto profil"
+              />
+            <?php else: ?>
+              <div
+                class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3"
+                style="width: 96px; height: 96px; font-size: 2rem"
+                aria-hidden="true"
+              >
+                <?= strtoupper(substr($_SESSION['nama'], 0, 1)) ?>
+              </div>
+            <?php endif; ?>
 
             <h3 class="h5 mb-0">
               <?= htmlspecialchars($_SESSION['nama']) ?>
@@ -296,7 +381,7 @@
 
           <div class="card-body">
 
-            <form method="POST" class="row g-3">
+            <form method="POST" enctype="multipart/form-data" class="row g-3">
 
               <div class="col-12">
                 <label class="form-label">
@@ -343,6 +428,36 @@
                     name="alamat"
                     rows="3"
                 ><?= htmlspecialchars($alamat) ?></textarea>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">
+                  Foto Profil
+                </label>
+                <input
+                  type="file"
+                  class="form-control"
+                  name="foto"
+                  accept="image/jpeg,image/png,image/webp"
+                />
+                <div class="form-text">
+                  Format JPG, PNG, atau WEBP. Maksimal 2 MB.
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">
+                  Banner Profil
+                </label>
+                <input
+                  type="file"
+                  class="form-control"
+                  name="banner"
+                  accept="image/jpeg,image/png,image/webp"
+                />
+                <div class="form-text">
+                  Format JPG, PNG, atau WEBP. Maksimal 6 MB.
+                </div>
               </div>
 
               <div class="col-12">

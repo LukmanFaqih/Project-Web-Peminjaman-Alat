@@ -115,13 +115,21 @@
               <li class="menu-open">
                 <ul class="nav nav-treeview">
                   <!-- Home -->
-                  <li class="nav-item">
-                    <a href="dashboard.php" class="nav-link">
+                  <!-- <li class="nav-item">
+                    <a href="home.php" class="nav-link">
                       <i class="nav-icon bi bi-house"></i>
                       <p>Home</p>
                     </a>
-                  </li>
+                  </li> -->
 
+                  <!-- Dashboard -->
+                  <li class="nav-item">
+                    <a href="dashboard.php" class="nav-link">
+                      <i class="nav-icon bi bi-newspaper"></i>
+                      <p>Dashboard</p>
+                    </a>
+                  </li>
+                  
                   <!-- Profile -->
                   <li class="nav-item">
                     <a href="profile.php" class="nav-link">

@@ -8,7 +8,7 @@
   if (isset($conn) && isset($_SESSION['email'])) {
     $stmt = mysqli_prepare(
       $conn,
-      "SELECT nama_lengkap, organisasi, alamat, nomor_hp
+      "SELECT nama_lengkap, email, organisasi, alamat, nomor_hp, foto, banner
        FROM tb_user
        WHERE email = ?
        LIMIT 1"
@@ -26,90 +26,114 @@
   }
 
   $nama = $profile['nama_lengkap'] ?? $_SESSION['nama'];
+  $email = $profile['email'] ?? ($_SESSION['email'] ?? '-');
   $organisasi = $profile['organisasi'] ?? '-';
   $alamat = $profile['alamat'] ?? '-';
   $nomor_hp = $profile['nomor_hp'] ?? '-';
+  $foto = $profile['foto'] ?? '';
+  $banner = $profile['banner'] ?? '';
 ?>
 
-<div class="row g-3">
+<div class="card">
 
-  <!-- Profile Sidebar -->
-  <div class="col-md-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h3 class="card-title">Profil Saya</h3>
 
-    <div class="card">
-      <div class="card-body text-center">
+    <?php if (($_SESSION['role'] ?? '') !== 'admin'): ?>
+    <a href="pengaturanProfile.php" class="btn btn-primary btn-sm ms-auto">
+      <i class="bi bi-pencil-square me-1"></i>
+      Edit
+    </a>
+    <?php endif; ?>
+  </div>
 
+  <!-- Banner + Foto Profil -->
+  <div
+    class="position-relative <?= $banner == '' ? 'bg-primary-subtle' : '' ?>"
+    style="height: 200px"
+  >
+
+    <?php if ($banner != ''): ?>
+      <img
+        src="uploads/banner/<?= htmlspecialchars($banner) ?>"
+        class="w-100 h-100 object-fit-cover"
+        alt="Banner profil"
+      />
+    <?php endif; ?>
+
+    <div class="position-absolute top-100 start-0 ms-4 translate-middle-y rounded-circle bg-body p-1">
+      <?php if ($foto != ''): ?>
+        <img
+          src="uploads/profil/<?= htmlspecialchars($foto) ?>"
+          class="rounded-circle object-fit-cover d-block"
+          style="width: 160px; height: 160px"
+          alt="Foto profil"
+        />
+      <?php else: ?>
         <div
-          class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3"
-          style="width: 96px; height: 96px; font-size: 2rem"
+          class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center"
+          style="width: 160px; height: 160px; font-size: 4rem"
           aria-hidden="true"
         >
           <?= strtoupper(substr($nama, 0, 1)) ?>
         </div>
-
-        <h3 class="h5 mb-0">
-          <?= htmlspecialchars($nama) ?>
-        </h3>
-
-        <p class="text-secondary mb-0">
-          User DrumHub
-        </p>
-
-      </div>
+      <?php endif; ?>
     </div>
 
   </div>
 
-  <!-- Informasi Profil -->
-  <div class="col-md-8">
+  <div class="card-body">
 
-    <div class="card">
+    <!-- Nama -->
+    <div style="padding-top: 88px">
+      <h2 class="fw-bold mb-0">
+        <?= htmlspecialchars($nama) ?>
+      </h2>
 
-      <div class="card-header d-flex justify-content-between align-items-center">
-        <h3 class="card-title">Informasi Profil</h3>
+      <p class="text-secondary mb-0">
+        User DrumHub
+      </p>
+    </div>
 
-        <?php if (($_SESSION['role'] ?? '') !== 'admin'): ?>
-        <a href="pengaturanProfile.php" class="btn btn-primary btn-sm">
-          <i class="bi bi-pencil-square me-1"></i>
-          Edit Profil
-        </a>
-        <?php endif; ?>
+    <hr>
+
+    <!-- Data Pengguna -->
+    <div class="row mb-3">
+      <div class="col-sm-3 text-secondary">Nama Lengkap</div>
+      <div class="col-sm-9">
+        <?= htmlspecialchars($nama) ?>
       </div>
+    </div>
 
-      <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-sm-3 text-secondary">Email</div>
+      <div class="col-sm-9">
+        <?= htmlspecialchars($email) ?>
+      </div>
+    </div>
 
-        <div class="row mb-3">
-          <div class="col-sm-4 text-secondary">Nama</div>
-          <div class="col-sm-8">
-            <?= htmlspecialchars($nama) ?>
-          </div>
-        </div>
+    <div class="row mb-3">
+      <div class="col-sm-3 text-secondary">
+        Sekolah/Organisasi
+      </div>
+      <div class="col-sm-9">
+        <?= htmlspecialchars($organisasi) ?>
+      </div>
+    </div>
 
-        <div class="row mb-3">
-          <div class="col-sm-4 text-secondary">
-            Sekolah/Organisasi
-          </div>
-          <div class="col-sm-8">
-            <?= htmlspecialchars($organisasi) ?>
-          </div>
-        </div>
+    <div class="row mb-3">
+      <div class="col-sm-3 text-secondary">
+        Nomor Telepon
+      </div>
+      <div class="col-sm-9">
+        <?= htmlspecialchars($nomor_hp) ?>
+      </div>
+    </div>
 
-        <div class="row mb-3">
-          <div class="col-sm-4 text-secondary">Alamat</div>
-          <div class="col-sm-8">
-            <?= htmlspecialchars($alamat) ?>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-sm-4 text-secondary">
-            Nomor Telepon
-          </div>
-          <div class="col-sm-8">
-            <?= htmlspecialchars($nomor_hp) ?>
-          </div>
-        </div>
-
+    <div class="row">
+      <div class="col-sm-3 text-secondary">Alamat</div>
+      <div class="col-sm-9">
+        <?= htmlspecialchars($alamat) ?>
       </div>
     </div>
 

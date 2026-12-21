@@ -108,12 +108,12 @@
   <body class="login-page bg-body-secondary">
     <main class="login-box">
       <h1 class="login-logo">
-        <a href="dashboard.php"><b>DrumHub</b></a>
+        <a href="dashboard.php"> <b>DrumHub</b></a>
       </h1>
       <!-- /.login-logo -->
       <div class="card">
         <div class="card-body login-card-body">
-          <p class="login-box-msg">Sign in to start your session</p>
+          <p class="login-box-msg">Sign in untuk mengakses DrumHub</p>
 
           <form action="action_login.php" method="post">
             <label class="visually-hidden" for="loginEmail">Email</label>

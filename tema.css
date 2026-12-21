@@ -1,0 +1,170 @@
+/* ==========================================================
+   Tema warna tambahan DrumHub
+   Dipakai lewat atribut <html data-tema="jade|neutral|arctic">
+   adminlte.css tidak diubah; file ini hanya menimpa variabel warna.
+   ========================================================== */
+
+/* Jade Pebble Morning */
+html[data-tema="jade"] {
+  --tema-primary: #404e3b;
+  --tema-primary-rgb: 64, 78, 59;
+  --tema-secondary: #6c8480;
+  --tema-secondary-rgb: 108, 132, 128;
+  --tema-text: #404e3b;
+  --tema-text-rgb: 64, 78, 59;
+  --tema-page: #e6e6e6;
+  --tema-page-rgb: 230, 230, 230;
+  --tema-sidebar: #bac8b1;
+  --tema-sidebar-rgb: 186, 200, 177;
+}
+
+/* Neutral Elegance */
+html[data-tema="neutral"] {
+  --tema-primary: #664930;
+  --tema-primary-rgb: 102, 73, 48;
+  --tema-secondary: #997e67;
+  --tema-secondary-rgb: 153, 126, 103;
+  --tema-text: #664930;
+  --tema-text-rgb: 102, 73, 48;
+  --tema-page: #ffdbbb;
+  --tema-page-rgb: 255, 219, 187;
+  --tema-sidebar: #ccbeb1;
+  --tema-sidebar-rgb: 204, 190, 177;
+}
+
+/* Arctic Reflection */
+html[data-tema="arctic"] {
+  --tema-primary: #5289ad;
+  --tema-primary-rgb: 82, 137, 173;
+  --tema-secondary: #698696;
+  --tema-secondary-rgb: 105, 134, 150;
+  --tema-text: #243c4c;
+  --tema-text-rgb: 36, 60, 76;
+  --tema-page: #f4fcfb;
+  --tema-page-rgb: 244, 252, 251;
+  --tema-sidebar: #acbcbf;
+  --tema-sidebar-rgb: 172, 188, 191;
+}
+
+/* ---------- Penerapan ke variabel Bootstrap/AdminLTE ---------- */
+html[data-tema] {
+  --bs-primary: var(--tema-primary);
+  --bs-primary-rgb: var(--tema-primary-rgb);
+  --bs-secondary: var(--tema-secondary);
+  --bs-secondary-rgb: var(--tema-secondary-rgb);
+
+  --bs-body-color: var(--tema-text);
+  --bs-body-color-rgb: var(--tema-text-rgb);
+  --bs-emphasis-color: var(--tema-text);
+  --bs-emphasis-color-rgb: var(--tema-text-rgb);
+  --bs-secondary-color: rgba(var(--tema-text-rgb), 0.75);
+  --bs-secondary-color-rgb: var(--tema-text-rgb);
+
+  --bs-tertiary-bg: var(--tema-page);
+  --bs-tertiary-bg-rgb: var(--tema-page-rgb);
+  --bs-secondary-bg: var(--tema-sidebar);
+  --bs-secondary-bg-rgb: var(--tema-sidebar-rgb);
+
+  --bs-link-color: var(--tema-primary);
+  --bs-link-color-rgb: var(--tema-primary-rgb);
+  --bs-link-hover-color: var(--tema-text);
+  --bs-link-hover-color-rgb: var(--tema-text-rgb);
+
+  --bs-primary-text-emphasis: var(--tema-text);
+  --bs-primary-bg-subtle: color-mix(in srgb, var(--tema-primary) 15%, #fff);
+  --bs-primary-border-subtle: color-mix(in srgb, var(--tema-primary) 35%, #fff);
+  --bs-border-color: color-mix(in srgb, var(--tema-secondary) 35%, #fff);
+  --bs-focus-ring-color: rgba(var(--tema-primary-rgb), 0.25);
+}
+
+/* ---------- Sidebar ---------- */
+html[data-tema] .app-sidebar {
+  --lte-sidebar-color: var(--tema-text);
+  --lte-sidebar-hover-color: var(--tema-text);
+  --lte-sidebar-active-color: var(--tema-text);
+  --lte-sidebar-menu-active-color: var(--tema-text);
+  --lte-sidebar-menu-active-bg: rgba(var(--tema-text-rgb), 0.15);
+  --lte-sidebar-hover-bg: rgba(var(--tema-text-rgb), 0.1);
+  --lte-sidebar-submenu-color: var(--tema-text);
+  --lte-sidebar-submenu-hover-color: var(--tema-text);
+  --lte-sidebar-submenu-hover-bg: rgba(var(--tema-text-rgb), 0.1);
+  --lte-sidebar-submenu-active-color: var(--tema-text);
+  --lte-sidebar-submenu-active-bg: rgba(var(--tema-text-rgb), 0.15);
+  --lte-sidebar-header-color: var(--tema-text);
+}
+
+/* ---------- Komponen yang warnanya ditulis permanen di adminlte.css ---------- */
+html[data-tema] .btn-primary {
+  --bs-btn-bg: var(--tema-primary);
+  --bs-btn-border-color: var(--tema-primary);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--tema-primary) 85%, #000);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--tema-primary) 80%, #000);
+  --bs-btn-active-bg: color-mix(in srgb, var(--tema-primary) 78%, #000);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--tema-primary) 72%, #000);
+  --bs-btn-focus-shadow-rgb: var(--tema-primary-rgb);
+  --bs-btn-disabled-bg: var(--tema-primary);
+  --bs-btn-disabled-border-color: var(--tema-primary);
+}
+
+html[data-tema] .btn-outline-primary {
+  --bs-btn-color: var(--tema-primary);
+  --bs-btn-border-color: var(--tema-primary);
+  --bs-btn-hover-bg: var(--tema-primary);
+  --bs-btn-hover-border-color: var(--tema-primary);
+  --bs-btn-active-bg: var(--tema-primary);
+  --bs-btn-active-border-color: var(--tema-primary);
+  --bs-btn-focus-shadow-rgb: var(--tema-primary-rgb);
+  --bs-btn-disabled-color: var(--tema-primary);
+  --bs-btn-disabled-border-color: var(--tema-primary);
+}
+
+html[data-tema] .btn-secondary {
+  --bs-btn-bg: var(--tema-secondary);
+  --bs-btn-border-color: var(--tema-secondary);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--tema-secondary) 85%, #000);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--tema-secondary) 80%, #000);
+  --bs-btn-active-bg: color-mix(in srgb, var(--tema-secondary) 78%, #000);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--tema-secondary) 72%, #000);
+  --bs-btn-focus-shadow-rgb: var(--tema-secondary-rgb);
+  --bs-btn-disabled-bg: var(--tema-secondary);
+  --bs-btn-disabled-border-color: var(--tema-secondary);
+}
+
+html[data-tema] .btn-outline-secondary {
+  --bs-btn-color: var(--tema-secondary);
+  --bs-btn-border-color: var(--tema-secondary);
+  --bs-btn-hover-bg: var(--tema-secondary);
+  --bs-btn-hover-border-color: var(--tema-secondary);
+  --bs-btn-active-bg: var(--tema-secondary);
+  --bs-btn-active-border-color: var(--tema-secondary);
+  --bs-btn-focus-shadow-rgb: var(--tema-secondary-rgb);
+  --bs-btn-disabled-color: var(--tema-secondary);
+  --bs-btn-disabled-border-color: var(--tema-secondary);
+}
+
+html[data-tema] .nav-pills {
+  --bs-nav-pills-link-active-bg: var(--tema-primary);
+}
+
+html[data-tema] .pagination {
+  --bs-pagination-active-bg: var(--tema-primary);
+  --bs-pagination-active-border-color: var(--tema-primary);
+}
+
+html[data-tema] .card-primary,
+html[data-tema] .bg-primary,
+html[data-tema] .text-bg-primary {
+  --lte-card-variant-bg: var(--tema-primary);
+  --lte-card-variant-bg-rgb: var(--tema-primary-rgb);
+}
+
+html[data-tema] .form-control:focus,
+html[data-tema] .form-select:focus {
+  border-color: color-mix(in srgb, var(--tema-primary) 55%, #fff);
+  box-shadow: 0 0 0 0.25rem rgba(var(--tema-primary-rgb), 0.25);
+}
+
+html[data-tema] .form-check-input:checked {
+  background-color: var(--tema-primary);
+  border-color: var(--tema-primary);
+}

@@ -30,9 +30,9 @@
                     <div class="col-md-3 bg-body-tertiary border-end p-3 d-flex flex-column">
                         <p class="text-secondary small fw-semibold">PENGATURAN</p>
 
-                        <div class="nav nav-pills flex-column gap-1" role="tablist">
+                        <div class="nav nav-pills flex-column gap-1" role="tablist" style="--bs-nav-link-color: var(--bs-body-color); --bs-nav-link-hover-color: var(--bs-body-color);">
                             <button
-                                class="nav-link active text-start text-body"
+                                class="nav-link active text-start"
                                 type="button"
                                 data-bs-toggle="pill"
                                 data-bs-target="#settingsProfile"
@@ -43,7 +43,7 @@
                             </button>
 
                             <button
-                                class="nav-link text-start text-body"
+                                class="nav-link text-start"
                                 type="button"
                                 data-bs-toggle="pill"
                                 data-bs-target="#settingsTheme"
@@ -60,7 +60,7 @@
 
                             <a href="logout.php" class="nav-link text-danger">
                                 <i class="bi bi-box-arrow-right me-2"></i>
-                                Logout
+                                Log Out
                             </a>
                         </div>
                     </div>
@@ -130,6 +130,25 @@
                                     Otomatis
                                 </button>
                                 </div>
+
+                                <h6 class="mt-4">Tema Warna</h6>
+
+<div class="d-flex flex-wrap gap-2">
+    <button type="button" class="btn btn-outline-secondary" data-tema-value="jade" aria-pressed="false">
+        <i class="bi bi-palette me-1"></i>
+        Jade Pebble Morning
+    </button>
+
+    <button type="button" class="btn btn-outline-secondary" data-tema-value="neutral" aria-pressed="false">
+        <i class="bi bi-palette me-1"></i>
+        Neutral Elegance
+    </button>
+
+    <button type="button" class="btn btn-outline-secondary" data-tema-value="arctic" aria-pressed="false">
+        <i class="bi bi-palette me-1"></i>
+        Arctic Reflection
+    </button>
+</div>
                             </div>
                         </div>
                     </div>

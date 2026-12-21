@@ -204,13 +204,13 @@
             <!--begin::Row-->
             <div class="row">
               <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Alat</h1>
+                <h1 class="mb-0 fs-3">Daftar Alat</h1>
               </div>
               <div class="col-sm-6">
                 <nav aria-label="breadcrumb">
                   <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Alat</li>
+                    <li class="breadcrumb-item"><a href="#">DrumHub</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Daftar Alat</li>
                   </ol>
                 </nav>
               </div>
@@ -293,7 +293,7 @@
 
             <div class="card mb-4">
               <div class="card-header">
-                <h3 class="card-title">Daftar Alat</h3>
+                <h3 class="card-title">Tabel Alat</h3>
                 <div class="card-tools">
                   <form method="GET" action="alat.php">
                     <div class="input-group input-group-sm" style="width: 16rem">
