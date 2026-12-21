@@ -6,6 +6,65 @@
   else {
     header ('Location: index.php');
   }
+
+  $isAdmin = (($_SESSION['role'] ?? '') === 'admin');
+  $pesanError = '';
+
+  // Aksi admin: tambah alat & ubah kondisi (jumlah rusak)
+  if ($isAdmin && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    ob_start();
+    require_once('koneksi.php');
+    ob_end_clean();
+
+    if (isset($_POST['tambah_alat'])) {
+      $nama_alat = trim($_POST['nama_alat'] ?? '');
+      $id_kategori = (int) ($_POST['id_kategori'] ?? 0);
+      $jumlah = (int) ($_POST['jumlah'] ?? 0);
+
+      if ($nama_alat === '' || $id_kategori < 1 || $jumlah < 1) {
+        $pesanError = 'Nama, kategori, dan jumlah alat wajib diisi dengan benar.';
+      } else {
+        $stmt = mysqli_prepare(
+          $conn,
+          "INSERT INTO tb_alat (NAMA_ALAT, ID_KATEGORI, TOTAL, RUSAK, DIPINJAM)
+           VALUES (?, ?, ?, 0, 0)"
+        );
+        mysqli_stmt_bind_param($stmt, "sii", $nama_alat, $id_kategori, $jumlah);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        header('Location: alat.php?status=ditambah');
+        exit;
+      }
+    }
+
+    if (isset($_POST['ubah_kondisi'])) {
+      $id_alat = (int) ($_POST['id_alat'] ?? 0);
+      $rusak = (int) ($_POST['rusak'] ?? 0);
+
+      $stmt = mysqli_prepare($conn, "SELECT TOTAL, DIPINJAM FROM tb_alat WHERE ID_ALAT = ?");
+      mysqli_stmt_bind_param($stmt, "i", $id_alat);
+      mysqli_stmt_execute($stmt);
+      mysqli_stmt_bind_result($stmt, $total, $dipinjam);
+      $alatAda = mysqli_stmt_fetch($stmt);
+      mysqli_stmt_close($stmt);
+
+      if (!$alatAda) {
+        $pesanError = 'Alat tidak ditemukan.';
+      } elseif ($rusak < 0 || $rusak > $total - $dipinjam) {
+        $pesanError = 'Jumlah rusak harus antara 0 dan ' . ($total - $dipinjam) . ' (total dikurangi yang sedang dipinjam).';
+      } else {
+        // TERSEDIA dihitung otomatis oleh database (kolom generated)
+        $stmt = mysqli_prepare($conn, "UPDATE tb_alat SET RUSAK = ? WHERE ID_ALAT = ?");
+        mysqli_stmt_bind_param($stmt, "ii", $rusak, $id_alat);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_close($stmt);
+
+        header('Location: alat.php?status=diubah');
+        exit;
+      }
+    }
+  }
 ?>
 
 <!doctype html>
@@ -173,11 +232,11 @@
 
           $stmt = mysqli_prepare(
             $conn,
-            "SELECT a.NAMA_ALAT, k.KATEGORI, a.TOTAL, a.RUSAK, a.DIPINJAM, a.TERSEDIA
+            "SELECT a.ID_ALAT, a.NAMA_ALAT, k.KATEGORI, a.TOTAL, a.RUSAK, a.DIPINJAM, a.TERSEDIA
              FROM tb_alat a
              LEFT JOIN tb_kategori k ON a.ID_KATEGORI = k.ID_KATEGORI
              WHERE a.NAMA_ALAT LIKE ? OR k.KATEGORI LIKE ?
-             ORDER BY a.NAMA_ALAT"
+             ORDER BY a.ID_KATEGORI, a.NAMA_ALAT"
           );
           mysqli_stmt_bind_param($stmt, "ss", $like, $like);
           mysqli_stmt_execute($stmt);
@@ -186,6 +245,52 @@
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
+            <?php if (isset($_GET['status']) && $_GET['status'] === 'ditambah'): ?>
+              <div class="alert alert-success" role="alert">Alat berhasil ditambahkan.</div>
+            <?php elseif (isset($_GET['status']) && $_GET['status'] === 'diubah'): ?>
+              <div class="alert alert-success" role="alert">Kondisi alat berhasil diperbarui.</div>
+            <?php endif; ?>
+
+            <?php if ($pesanError != ''): ?>
+              <div class="alert alert-danger" role="alert"><?= htmlspecialchars($pesanError) ?></div>
+            <?php endif; ?>
+
+            <?php if ($isAdmin): ?>
+              <?php $daftarKategori = mysqli_query($conn, "SELECT ID_KATEGORI, KATEGORI FROM tb_kategori ORDER BY KATEGORI"); ?>
+              <div class="card mb-4">
+                <div class="card-header">
+                  <h3 class="card-title">Tambah Alat</h3>
+                </div>
+                <div class="card-body">
+                  <form method="POST" action="alat.php" class="row g-3">
+                    <div class="col-md-5">
+                      <label for="nama_alat" class="form-label">Nama Alat</label>
+                      <input id="nama_alat" name="nama_alat" type="text" class="form-control" required />
+                    </div>
+                    <div class="col-md-4">
+                      <label for="id_kategori" class="form-label">Kategori</label>
+                      <select id="id_kategori" name="id_kategori" class="form-select" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <?php while ($kat = mysqli_fetch_assoc($daftarKategori)): ?>
+                          <option value="<?= $kat['ID_KATEGORI'] ?>"><?= htmlspecialchars($kat['KATEGORI']) ?></option>
+                        <?php endwhile; ?>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="jumlah" class="form-label">Jumlah</label>
+                      <input id="jumlah" name="jumlah" type="number" min="1" class="form-control" required />
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" name="tambah_alat" class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-2"></i>
+                        Tambah Alat
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            <?php endif; ?>
+
             <div class="card mb-4">
               <div class="card-header">
                 <h3 class="card-title">Daftar Alat</h3>
@@ -217,6 +322,9 @@
                       <th>Rusak</th>
                       <th>Dipinjam</th>
                       <th>Tersedia</th>
+                      <?php if ($isAdmin): ?>
+                        <th>Jumlah Rusak</th>
+                      <?php endif; ?>
                     </tr>
                   </thead>
                   <tbody>
@@ -229,6 +337,23 @@
                           <td><?= $row['RUSAK'] ?></td>
                           <td><?= $row['DIPINJAM'] ?></td>
                           <td><?= $row['TERSEDIA'] ?></td>
+                          <?php if ($isAdmin): ?>
+                            <td>
+                              <form method="POST" action="alat.php" class="d-flex gap-2">
+                                <input type="hidden" name="id_alat" value="<?= $row['ID_ALAT'] ?>" />
+                                <input
+                                  name="rusak"
+                                  type="number"
+                                  class="form-control form-control-sm"
+                                  min="0"
+                                  max="<?= $row['TOTAL'] - $row['DIPINJAM'] ?>"
+                                  value="<?= $row['RUSAK'] ?>"
+                                  aria-label="Jumlah rusak"
+                                />
+                                <button type="submit" name="ubah_kondisi" class="btn btn-primary btn-sm">Simpan</button>
+                              </form>
+                            </td>
+                          <?php endif; ?>
                         </tr>
                       <?php endwhile; ?>
                     <?php else: ?>

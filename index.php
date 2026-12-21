@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>DrumBnad-Ku | Login Page</title>
+    <title>DrumHub | Login Page</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -108,7 +108,7 @@
   <body class="login-page bg-body-secondary">
     <main class="login-box">
       <h1 class="login-logo">
-        <a href="dashboard.php"><b>DrumBand-Ku</b></a>
+        <a href="dashboard.php"><b>DrumHub</b></a>
       </h1>
       <!-- /.login-logo -->
       <div class="card">
@@ -138,10 +138,9 @@
             <!--begin::Row-->
             <div class="row">
               <div class="col-8">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                  <label class="form-check-label" for="flexCheckDefault"> Remember Me </label>
-                </div>
+                <p class="mb-0">
+                  <a href="register.php" class="text-center"> Daftar akun baru </a>
+                </p>
               </div>
               <!-- /.col -->
               <div class="col-4">
@@ -165,12 +164,9 @@
           </div>
           /.social-auth-links -->
 
-          <p class="mb-1">
+          <!-- <p class="mb-1">
             <a href="forgot-password.html">I forgot my password</a>
-          </p>
-          <p class="mb-0">
-            <a href="register.php" class="text-center"> Daftar akun baru </a>
-          </p>
+          </p> -->
         </div>
         <!-- /.login-card-body -->
       </div>

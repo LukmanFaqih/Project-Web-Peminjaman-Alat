@@ -6,6 +6,12 @@
     exit;
   }
 
+  // Admin tidak boleh mengedit profil
+  if (($_SESSION['role'] ?? '') === 'admin') {
+    header('Location: profile.php');
+    exit;
+  }
+
   ob_start();
   require_once('koneksi.php');
   ob_end_clean();
@@ -271,7 +277,7 @@
             </h3>
 
             <p class="text-secondary mb-0">
-              User DrumBand-Ku
+              User DrumHub
             </p>
 
           </div>

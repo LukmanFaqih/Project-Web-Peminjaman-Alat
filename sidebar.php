@@ -1,4 +1,5 @@
-      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" data-enable-persistence="true">
+      <?php $isAdmin = (($_SESSION['role'] ?? '') === 'admin'); ?>
+      <aside class="app-sidebar bg-body-secondary shadow" data-enable-persistence="true">
 
         <script>
           (() => {
@@ -69,16 +70,16 @@
         <!--begin::Sidebar Brand-->
         <div class="sidebar-brand">
           <!--begin::Brand Link-->
-          <a href="./index.php  " class="brand-link">
+          <a href="" class="brand-link">
             <!--begin::Brand Image-->
             <img
-              src="assets/img/Logo Drumband-Ku.png"
-              alt="Logo DrumBand-Ku"
+              src="assets/img/Logo DrumHub.png"
+              alt="Logo DrumHub"
               class="brand-image opacity-75 shadow"
             />
             <!--end::Brand Image-->
             <!--begin::Brand Text-->
-            <span class="brand-text fw-light">DrumBand-Ku</span>
+            <span class="brand-text fw-light">DrumHub</span>
             <!--end::Brand Text-->
           </a>
           <!--end::Brand Link-->
@@ -142,18 +143,27 @@
                     <a href="#" class="nav-link">
                       <i class="nav-icon bi bi-door-open"></i>
                       <p>
-                        Peminjaman
+                        Pengajuan
                         <i class="nav-arrow bi bi-chevron-right"></i>
                       </p>
                     </a>
 
                     <ul class="nav nav-treeview ps-3">
+                      <?php if ($isAdmin): ?>
+                      <li class="nav-item">
+                        <a href="pengajuanPeminjaman.php" class="nav-link">
+                          <i class="nav-icon bi bi-card-checklist"></i>
+                          <p>Daftar Pengajuan</p>
+                        </a>
+                      </li>
+                      <?php else: ?>
                       <li class="nav-item">
                         <a href="formPeminjaman.php" class="nav-link">
                           <i class="nav-icon bi bi-pencil-square"></i>
                           <p>Form Peminjaman</p>
                         </a>
                       </li>
+                      <?php endif; ?>
 
                       <li class="nav-item">
                         <a href="riwayatPeminjaman.php" class="nav-link">
@@ -183,19 +193,21 @@
             id="settings-navigation"
           >
             <li class="nav-item">
-              <button type="button" class="nav-link w-100 text-start text-light" data-bs-toggle="modal" data-bs-target="#settingsModal">
+              <button type="button" class="nav-link w-100 text-start text-body" data-bs-toggle="modal" data-bs-target="#settingsModal">
                 <i class="nav-icon bi bi-gear"></i>
                 <p>Pengaturan</p>
               </button>
             </li>
 
               <ul class="nav nav-treeview ps-3">
+                <?php if (!$isAdmin): ?>
                 <li class="nav-item">
                   <a href="pengaturanProfile.php" class="nav-link">
                     <i class="nav-icon bi bi-person-fill-gear"></i>
                     <p>Pengaturan Profile</p>
                   </a>
                 </li>
+                <?php endif; ?>
 
                 <li class="nav-item">
                   <a href="pengaturanTema" class="nav-link">

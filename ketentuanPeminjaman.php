@@ -164,7 +164,7 @@
     <!-- <div class="row mb-3">
       <div class="col-12">
         <p class="text-body-secondary mb-0">
-          Panduan resmi peminjaman dan penggunaan alat Drumband-Ku.
+          Panduan resmi peminjaman dan penggunaan alat DrumHub.
         </p>
       </div>
     </div> -->

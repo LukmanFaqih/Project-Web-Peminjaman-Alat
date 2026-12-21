@@ -52,7 +52,7 @@
         </h3>
 
         <p class="text-secondary mb-0">
-          User DrumBand-Ku
+          User DrumHub
         </p>
 
       </div>
@@ -68,10 +68,12 @@
       <div class="card-header d-flex justify-content-between align-items-center">
         <h3 class="card-title">Informasi Profil</h3>
 
+        <?php if (($_SESSION['role'] ?? '') !== 'admin'): ?>
         <a href="pengaturanProfile.php" class="btn btn-primary btn-sm">
           <i class="bi bi-pencil-square me-1"></i>
           Edit Profil
         </a>
+        <?php endif; ?>
       </div>
 
       <div class="card-body">

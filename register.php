@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>DrumBand-Ku | Register Page</title>
+    <title>DrumHub | Register Page</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -108,7 +108,7 @@
   <body class="register-page bg-body-secondary">
     <main class="register-box">
       <h1 class="register-logo">
-        <a href="#"><b>DrumBand-Ku</b></a>
+        <a href="#"><b>DrumHub</b></a>
       </h1>
       <!-- /.register-logo -->
       <div class="card">
@@ -166,11 +166,10 @@
             <!--begin::Row-->
             <div class="row">
               <div class="col-8">
+                <p class="mb-0">
+                  <a href="index.php" class="text-center">Aku sudah memiliki akun</a>
+                </p>
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                  <label class="form-check-label" for="flexCheckDefault">
-                    I agree to the <a href="#">terms</a>
-                  </label>
                 </div>
               </div>
               <!-- /.col -->
@@ -187,9 +186,6 @@
 
           <!-- /.social-auth-links -->
 
-          <p class="mb-0">
-            <a href="index.php" class="text-center">Aku sudah memiliki akun</a>
-          </p>
         </div>
         <!-- /.register-card-body -->
       </div>

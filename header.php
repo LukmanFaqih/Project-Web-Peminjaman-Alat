@@ -1,3 +1,6 @@
+<!--begin::Tema tambahan-->
+<script src="tema.js"></script>
+<!--end::Tema tambahan-->
 <nav class="app-header navbar navbar-expand bg-body">
   <!--begin::Container-->
   <div class="container-fluid">
